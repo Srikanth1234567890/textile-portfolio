@@ -2,6 +2,28 @@ const menuButton = document.querySelector(".menu-button");
 const navLinks = document.querySelector(".nav-links");
 const year = document.querySelector("#year");
 
+if ("scrollRestoration" in window.history) {
+  window.history.scrollRestoration = window.location.hash ? "auto" : "manual";
+}
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) return;
+  if (!window.location.hash || window.location.hash === "#top") {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+});
+
+function restoreBrowserScroll() {
+  if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "auto";
+  }
+}
+
+window.addEventListener("pagehide", restoreBrowserScroll);
+["pointerdown", "keydown", "wheel", "touchstart"].forEach((eventName) => {
+  window.addEventListener(eventName, restoreBrowserScroll, { once: true, passive: true });
+});
+
 if (year) {
   year.textContent = new Date().getFullYear();
 }
@@ -112,8 +134,9 @@ function activateFolder(folderId, options = {}) {
     panel.hidden = !isActive;
   });
 
-  if (options.updateHistory && window.location.hash !== `#${folderId}`) {
-    window.history.pushState(null, "", `#${folderId}`);
+  const historyHash = options.historyHash || folderId;
+  if (options.updateHistory && window.location.hash !== `#${historyHash}`) {
+    window.history.pushState(null, "", `#${historyHash}`);
   }
   if (options.focus) activeTab.focus();
   if (options.scrollToNavigation) {
@@ -160,6 +183,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     event.preventDefault();
     activateFolder(folderId, {
       updateHistory: true,
+      historyHash: targetId === "top" ? "top" : folderId,
       scrollTarget: targetId === "top" ? null : targetId,
       scrollToTop: targetId === "top"
     });
