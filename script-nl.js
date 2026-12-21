@@ -212,7 +212,7 @@ const educationGalleryThumbnails = document.querySelector("#education-gallery-th
 const educationEntries = [
   {
     label: "Masterscriptie",
-    title: "Duurzaamheidsanalyse: handbedrukking versus rotatief zeefdrukken",
+    title: "Sustainability Assessment: Hand Printing vs. Rotary Screen Printing",
     objective: "Onderzoeksstagiair · Textiel Factorij, Amsterdam · oktober 2020 – augustus 2021. Vergelijking van traditionele handbedrukking met industrieel rotatief zeefdrukken op drie aspecten.",
     skillsTitle: "Onderzoeksgebieden",
     skills: [
@@ -228,7 +228,7 @@ const educationEntries = [
   },
   {
     label: "Kwartaal 1",
-    title: "Nieuwe productmogelijkheden voor vlakbedlaminering",
+    title: "New Product Opportunities for Flatbed Lamination",
     objective: "Onderzocht en ontwikkelde duurzame, functionele gelamineerde textielmaterialen. Voerde een marktonderzoek uit en stelde productvereisten vast voor een mogelijke eindtoepassing.",
     skills: ["Samenwerken", "Besluitvorming", "Constructieve feedback geven", "Plannen en organiseren"],
     media: [
@@ -239,7 +239,7 @@ const educationEntries = [
   },
   {
     label: "Kwartaal 2",
-    title: "Composiettape weven",
+    title: "Composite Tape Weaving",
     objective: "Stelde een weefpatroon voor kleine dieptrekbare composietonderdelen voor. Paste de proefweefmachine van Saxion aan, zodat het bedrijf composiettapes tot organosheets kon weven.",
     skills: ["Ideeën ontwikkelen", "Samenwerken", "Probleemoplossing", "Besluitvorming", "Plannen en organiseren"],
     media: [
@@ -250,7 +250,7 @@ const educationEntries = [
   },
   {
     label: "Kwartaal 3",
-    title: "Duurzaamheidsanalyse van hybride kunstgras",
+    title: "Sustainability Analysis of Hybrid Artificial Grass",
     objective: "Voerde een vergelijkende levenscyclusanalyse (LCA) uit van hybride synthetisch kunstgras (HSAG) en een nieuw biologisch afbreekbaar alternatief (HBAG) om de milieu-impact te meten en vergelijken.",
     skills: ["Gegevensverwerking en -analyse", "Samenwerken", "Besluitvorming"],
     media: [
@@ -260,7 +260,7 @@ const educationEntries = [
   },
   {
     label: "Kwartaal 4",
-    title: "Toepassing van wrijvingsarme en hydrofobe coatings op textiel",
+    title: "Application of Low-Drag and Hydrophobic Coatings on Textiles",
     objective: "Ontwikkelde een concept voor een zwemkledingstuk met lage wrijving voor sporters. Onderzocht naad- en afdichtingsmethoden die de weerstand in water verminderen. Behandelde textiel met hydrofobe nano- en micropartikelcoatings en mat vervolgens contacthoeken om behandelde en onbehandelde stoffen te vergelijken.",
     skills: ["Plannen", "Besluitvorming", "Samenwerken"],
     media: [
