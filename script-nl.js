@@ -1,6 +1,11 @@
 const menuButton = document.querySelector(".menu-button");
 const navLinks = document.querySelector(".nav-links");
 const year = document.querySelector("#year");
+const languageSelect = document.querySelector("[data-language-select]");
+
+languageSelect?.addEventListener("change", () => {
+  window.location.assign(languageSelect.value);
+});
 
 if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = window.location.hash ? "auto" : "manual";
