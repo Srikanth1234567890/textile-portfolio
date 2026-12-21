@@ -1020,6 +1020,22 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+.cover-language-select {
+  margin-left: 18px;
+  padding: 8px 30px 8px 12px;
+  border: 1px solid rgba(23, 25, 28, 0.22);
+  border-radius: 999px;
+  background: #f7f7f5;
+  color: #17191c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cover-language-select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
 .hero {
   max-width: none;
   min-height: min(755px, calc(100svh - 72px));
@@ -1145,7 +1161,8 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
 
 @media (max-width: 700px) {
   .cover-header .nav { height: 62px; padding: 0 22px; }
-  .cover-header-note { font-size: 11px; letter-spacing: 0.08em; }
+  .cover-header-note { display: none; }
+  .cover-language-select { margin-left: auto; }
   .hero { min-height: 0; padding-top: 54px; padding-bottom: 67px; }
   .hero .hero-roles { font-size: 15px; }
   .hero .hero-tagline { font-size: 17px; }
