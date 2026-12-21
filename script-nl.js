@@ -213,7 +213,7 @@ const educationEntries = [
   {
     label: "Masterscriptie",
     title: "Sustainability Assessment: Hand Printing vs. Rotary Screen Printing",
-    objective: "Onderzoeksstagiair · Textiel Factorij, Amsterdam · oktober 2020 – augustus 2021. Vergelijking van traditionele handbedrukking met industrieel rotatief zeefdrukken op drie aspecten.",
+    objective: "Onderzoeksstagiair · Textiel Factorij, Amsterdam · Oktober 2020 – Augustus 2021. Vergelijking van traditionele handbedrukking met industrieel rotatief zeefdrukken op drie aspecten.",
     skillsTitle: "Onderzoeksgebieden",
     skills: [
       "Milieu-impact · levenscyclusanalyse in SimaPro",
