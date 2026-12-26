@@ -60,7 +60,11 @@ if (menuButton && navLinks) {
   });
 }
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+let reducedMotion = motionPreference.matches;
+motionPreference.addEventListener("change", (event) => {
+  reducedMotion = event.matches;
+});
 const photoAutoplayInterval = 3000;
 
 function createPhotoAutoplay(container, advance, isActive = () => !document.querySelector("dialog[open]")) {
@@ -85,12 +89,13 @@ function createPhotoAutoplay(container, advance, isActive = () => !document.quer
     if (!isRunning || reducedMotion || document.hidden) return;
     timer = window.setTimeout(() => {
       timer = null;
-      if (isActive() && isVisible()) advance();
+      if (!reducedMotion && isActive() && isVisible()) advance();
       scheduleNext();
     }, photoAutoplayInterval);
   }
 
   document.addEventListener("visibilitychange", scheduleNext);
+  motionPreference.addEventListener("change", scheduleNext);
 
   return {
     start() {
@@ -443,6 +448,11 @@ if ("IntersectionObserver" in window && !reducedMotion) {
       const duration = 950;
 
       function updateCounter(now) {
+        if (reducedMotion) {
+          counter.textContent = `${target}${suffix}`;
+          observer.unobserve(counter);
+          return;
+        }
         const progress = Math.min((now - start) / duration, 1);
         const easedProgress = 1 - Math.pow(1 - progress, 3);
         counter.textContent = `${Math.round(target * easedProgress)}${suffix}`;
@@ -470,8 +480,9 @@ window.addEventListener("beforeprint", () => {
 });
 
 const heroVisual = document.querySelector(".hero-visual");
-if (heroVisual && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+if (heroVisual && window.matchMedia("(pointer: fine)").matches) {
   heroVisual.addEventListener("pointermove", (event) => {
+    if (reducedMotion) return;
     const bounds = heroVisual.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -482,6 +493,12 @@ if (heroVisual && !reducedMotion && window.matchMedia("(pointer: fine)").matches
   heroVisual.addEventListener("pointerleave", () => {
     heroVisual.style.setProperty("--pointer-x", "0px");
     heroVisual.style.setProperty("--pointer-y", "0px");
+  });
+  motionPreference.addEventListener("change", (event) => {
+    if (event.matches) {
+      heroVisual.style.setProperty("--pointer-x", "0px");
+      heroVisual.style.setProperty("--pointer-y", "0px");
+    }
   });
 }
 
@@ -556,6 +573,9 @@ const rtwModal = document.querySelector("#rtw-modal");
 const rtwModalImage = document.querySelector("#rtw-modal-image");
 const rtwModalVideo = document.querySelector("#rtw-modal-video");
 const rtwMediaCount = document.querySelector("#rtw-media-count");
+motionPreference.addEventListener("change", (event) => {
+  if (event.matches && rtwModalVideo?.classList.contains("is-active")) rtwModalVideo.pause();
+});
 const rtwMedia = [
   { type: "image", src: "assets/vlisco-dialogues-rtw/SHOT_16_VDAW00209_VDAW00256_DAY02_0963.jpg" },
   { type: "image", src: "assets/vlisco-dialogues-rtw/srikanth-dialogues-rtw.jpeg" },
@@ -577,12 +597,14 @@ function showRtwMedia(index) {
     rtwModalVideo.classList.add("is-active");
     rtwPhotoAutoplay.stop();
     rtwModalVideo.currentTime = 0;
-    rtwModalVideo.play().catch((error) => {
-      if (rtwModal?.open) {
-        console.error("De Ready-to-wearprojectvideo kon niet automatisch worden afgespeeld.", error);
-        rtwPhotoAutoplay.start();
-      }
-    });
+    if (!reducedMotion) {
+      rtwModalVideo.play().catch((error) => {
+        if (rtwModal?.open) {
+          console.error("De Ready-to-wearprojectvideo kon niet automatisch worden afgespeeld.", error);
+          rtwPhotoAutoplay.start();
+        }
+      });
+    }
   } else {
     rtwModalImage.src = media.src;
     rtwModalImage.alt = `Projectfoto ${activeRtwMedia + 1} van de Vlisco Dialogues-confectiecollectie`;
