@@ -1284,13 +1284,12 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
 #folder-panel-about,
 #folder-panel-education,
 #folder-panel-personal-projects {
-  --ink: #17191c;
-  --muted: #50565c;
-  --line: #c9cdd0;
+  --ink: #f1f2f4;
+  --muted: #b8bdc4;
+  --line: #34383e;
   color: var(--ink);
-  background: #f7f7f3;
+  background: #0e1214;
 }
-#folder-panel-about { background: #fff; }
 #folder-panel-experience,
 #folder-panel-skills-interests,
 #folder-panel-contact,
@@ -1318,28 +1317,28 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
 
 #folder-panel-about .section-kicker,
 #folder-panel-education .section-kicker,
-#folder-panel-personal-projects .section-kicker { color: #50565c; }
+#folder-panel-personal-projects .section-kicker { color: #b8bdc4; }
 #folder-panel-about .section-kicker span:first-child,
 #folder-panel-education .section-kicker span:first-child,
 #folder-panel-personal-projects .section-kicker span:first-child,
 #folder-panel-about .section-heading h2 span,
 #folder-panel-education .section-heading h2 span,
-#folder-panel-personal-projects .section-heading h2 span,
-#folder-panel-about .about-copy .lead { color: #17191c; }
+#folder-panel-personal-projects .section-heading h2 span { color: var(--green); }
+#folder-panel-about .about-copy .lead { color: #f1f2f4; }
 
 #folder-panel-education .education-feature {
   border-color: var(--line);
-  background: #fff;
+  background: #17191c;
 }
 #folder-panel-education .education-feature-meta,
-#folder-panel-education .education-grid p { color: #50565c; }
+#folder-panel-education .education-grid p { color: #b8bdc4; }
 #folder-panel-education .education-feature-school,
 #folder-panel-education .education-grid span,
-#folder-panel-education .education-grid .education-degree-summary { color: #50565c; }
+#folder-panel-education .education-grid .education-degree-summary { color: #b8bdc4; }
 #folder-panel-education .education-grid,
 #folder-panel-education .education-grid article { border-color: var(--line); }
-#folder-panel-education .primary { color: #fff; background: #17191c; }
-#folder-panel-education .primary:hover { color: #fff; background: #303338; }
+#folder-panel-education .primary { color: #17191c; background: #f1f2f4; }
+#folder-panel-education .primary:hover { color: #17191c; background: #ffde59; }
 #folder-panel-education .education-open-button span { color: inherit; }
 #folder-panel-education .education-open-button:focus-visible { outline-color: #17191c; }
 
@@ -1350,8 +1349,14 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
   color: var(--ink);
 }
 
+#folder-panel-about .about-section {
+  background: #000000 !important;
+  color: #f1f2f4;
+}
+
 .about-section,
 .experience-section + .work-section { position: relative; }
+.about-section::before { display: none; }
 .about-section::before,
 .experience-section + .work-section::before {
   position: absolute;
