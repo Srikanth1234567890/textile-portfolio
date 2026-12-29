@@ -1300,7 +1300,7 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
 #skills-interests,
 #personal-projects,
 #contact {
-  background: #000000 !important;
+  background: #17191c !important;
 }
 
 .folder-panel > .metrics {
@@ -1357,7 +1357,7 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
 }
 
 #folder-panel-about .about-section {
-  background: #000000 !important;
+  background: #17191c !important;
   color: #f1f2f4;
 }
 
