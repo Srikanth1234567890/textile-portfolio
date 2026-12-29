@@ -1279,22 +1279,33 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
 .hero h1 .headline-accent { -webkit-text-stroke-color: var(--green); }
 .cover-language-select:focus-visible { outline-color: #17191c; }
 
-.folder-workspace { padding-bottom: 0; background: #17191c; }
-.folder-panel { min-height: 65vh; }
+.folder-workspace { padding-bottom: 0; background: #000000; }
+.folder-panel { min-height: 65vh; background: #000000; }
+.folder-panel,
 #folder-panel-about,
 #folder-panel-education,
-#folder-panel-personal-projects {
+#folder-panel-personal-projects,
+#folder-panel-experience,
+#folder-panel-skills-interests,
+#folder-panel-contact {
   --ink: #f1f2f4;
   --muted: #b8bdc4;
   --line: #34383e;
   color: var(--ink);
-  background: #17191c;
+  background: #000000;
 }
-#folder-panel-experience,
-#folder-panel-skills-interests,
-#folder-panel-contact,
+.folder-panel > section,
+.folder-panel > .section,
+.folder-panel > .experience-section,
+.folder-panel > .skills-interests-section,
+.folder-panel > .contact,
+.folder-panel .about-section,
+.folder-panel .education-section,
+.folder-panel .work-section,
+.folder-panel .experience-section,
+.folder-panel .contact,
 .experience-section,
-.contact { background: #17191c; }
+.contact { background: #000000; }
 
 .folder-panel > .metrics {
   max-width: none;
@@ -1350,7 +1361,7 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
 }
 
 #folder-panel-about .about-section {
-  background: #17191c !important;
+  background: #000000 !important;
   color: #f1f2f4;
 }
 
