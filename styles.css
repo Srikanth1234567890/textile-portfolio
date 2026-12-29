@@ -1279,8 +1279,8 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
 .hero h1 .headline-accent { -webkit-text-stroke-color: var(--green); }
 .cover-language-select:focus-visible { outline-color: #17191c; }
 
-.folder-workspace { padding-bottom: 0; background: #0e1214; }
-.folder-panel { min-height: 65vh; background: #0e1214; }
+.folder-workspace { padding-bottom: 0; background: #17191c; }
+.folder-panel { min-height: 65vh; background: #17191c; }
 .folder-panel,
 #folder-panel-about,
 #folder-panel-education,
@@ -1292,7 +1292,7 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
   --muted: #b8bdc4;
   --line: #34383e;
   color: var(--ink);
-  background: #0e1214;
+  background: #17191c;
 }
 #about,
 #experience,
