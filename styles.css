@@ -1279,8 +1279,8 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
 .hero h1 .headline-accent { -webkit-text-stroke-color: var(--green); }
 .cover-language-select:focus-visible { outline-color: #17191c; }
 
-.folder-workspace { padding-bottom: 0; background: #000000; }
-.folder-panel { min-height: 65vh; background: #000000; }
+.folder-workspace { padding-bottom: 0; background: #0e1214; }
+.folder-panel { min-height: 65vh; background: #0e1214; }
 .folder-panel,
 #folder-panel-about,
 #folder-panel-education,
@@ -1292,20 +1292,16 @@ footer { border-top: 1px solid rgba(225, 229, 235, 0.08); }
   --muted: #b8bdc4;
   --line: #34383e;
   color: var(--ink);
-  background: #000000;
+  background: #0e1214;
 }
-.folder-panel > section,
-.folder-panel > .section,
-.folder-panel > .experience-section,
-.folder-panel > .skills-interests-section,
-.folder-panel > .contact,
-.folder-panel .about-section,
-.folder-panel .education-section,
-.folder-panel .work-section,
-.folder-panel .experience-section,
-.folder-panel .contact,
-.experience-section,
-.contact { background: #000000; }
+#about,
+#experience,
+#education,
+#skills-interests,
+#personal-projects,
+#contact {
+  background: #000000 !important;
+}
 
 .folder-panel > .metrics {
   max-width: none;
